@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Carré de commentaire déroulant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f2f5;
+    }
+
+    .comment-box {
+      width: 320px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      background-color: #fff;
+      overflow: hidden;
+      max-height: 100px; /* hauteur initiale */
+      transition: max-height 0.5s ease;
+      position: relative;
+      line-height: 1.4em;
+    }
+
+    .comment-box.expanded {
+      max-height: 400px; /* hauteur après déroulement */
+    }
+
+    /* Lien subtil intégré */
+    .toggle-link {
+      display: block;
+      text-align: right;
+      font-size: 0.9em;
+      color: #007BFF;
+      text-decoration: none;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="comment-box" id="commentBox">
+    <p>
+      Voici un commentaire assez long qui dépasse la taille initiale du carré.
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+      Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+    </p>
+    <a href="#" class="toggle-link" id="toggleLink">Voir plus</a>
+  </div>
+
+  <script>
+    const commentBox = document.getElementById('commentBox');
+    const toggleLink = document.getElementById('toggleLink');
+
+    toggleLink.addEventListener('click', (e) => {
+      e.preventDefault(); // empêche le rechargement de la page
+      commentBox.classList.toggle('expanded');
+      if (commentBox.classList.contains('expanded')) {
+        toggleLink.textContent = 'Voir moins';
+      } else {
+        toggleLink.textContent = 'Voir plus';
+      }
+    });
+  </script>
+
+</body>
+</html>
